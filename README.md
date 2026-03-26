@@ -1,81 +1,83 @@
-# OpenClaw
+# XG-ai TypeScript Monorepo
 
-OpenClaw - 权限控制的量化交易API平台
-
-## 项目概述
-
-OpenClaw是一个基于FastAPI的量化交易API平台，集成了Tushare Pro数据接口，支持多租户权限控制和API访问管理。
-
-## 主要特性
-
-- 🔐 **四级权限体系**: VIP/标准/试用/公开，精细化权限控制
-- 📊 **Tushare Pro集成**: 完整的金融数据API接口
-- 🏢 **多租户架构**: 支持多用户独立数据隔离
-- ⚡ **高性能**: 基于FastAPI和异步编程
-- 🚀 **容器化部署**: Docker和Supervisor支持
-- 📈 **监控告警**: 实时服务监控和告警
-
-## 技术栈
-
-- **后端**: Python 3.11+, FastAPI, SQLAlchemy, PostgreSQL
-- **认证**: JWT, OAuth2
-- **部署**: Docker, Supervisor, Nginx
-- **监控**: Prometheus, Grafana
-- **CI/CD**: GitHub Actions
-
-## 快速开始
-
-### 环境要求
-
-- Python 3.11+
-- PostgreSQL 13+
-- Redis 6+ (可选，用于缓存)
-
-### 安装
-
-```bash
-# 克隆仓库
-git clone https://github.com/tendy163/openclaw.git
-cd openclaw
-
-# 安装依赖
-pip install -r requirements.txt
-
-# 配置环境变量
-cp .env.example .env
-# 编辑.env文件，设置数据库连接等
-
-# 运行应用
-uvicorn app.main:app --host 0.0.0.0 --port 9000
-```
+基于TypeScript + Hono的6微服务架构，支持量化交易和AI聊天功能。
 
 ## 项目结构
 
 ```
-openclaw/
-├── app/
-│   ├── main.py           # FastAPI应用入口
-│   ├── api/             # API路由模块
-│   ├── core/            # 核心配置和工具
-│   ├── models/          # 数据模型
-│   ├── schemas/         # Pydantic模型
-│   └── services/        # 业务逻辑服务
-├── tests/               # 测试用例
-├── requirements.txt     # Python依赖
-├── Dockerfile          # Docker配置
-└── docker-compose.yml  # Docker Compose配置
+xg-ai-typescript-monorepo/
+├── packages/           # 共享包
+│   ├── common/        # 通用工具和配置
+│   ├── types/         # TypeScript类型定义
+│   └── utils/         # 工具函数
+├── services/          # 微服务
+│   ├── auth/          # 认证服务 (端口: 3006)
+│   ├── chat/          # 聊天服务 (端口: 3007)
+│   ├── quant/         # 量化分析服务 (端口: 3008)
+│   ├── client/        # 客户端服务 (端口: 3009)
+│   ├── notify/        # 通知服务 (端口: 3010)
+│   └── gateway/       # API网关 (端口: 3000)
+├── apps/              # 应用
+│   ├── admin/         # 管理后台
+│   └── web/           # 用户界面
+├── scripts/           # 脚本
+├── docs/              # 文档
+└── tests/             # 测试
 ```
 
-## 部署
+## 技术栈
 
-详细部署指南请参考 [deployment/README.md](deployment/README.md)
+- **运行时**: Node.js 18+
+- **语言**: TypeScript 5.3+
+- **Web框架**: Hono 4.2+
+- **数据库**: PostgreSQL 16 + Prisma ORM
+- **缓存**: Redis 7
+- **容器化**: Docker + Docker Compose
+- **测试**: Vitest + Playwright + k6
 
-## API文档
+## 快速开始
 
-启动服务后访问：
-- Swagger UI: http://localhost:9000/docs
-- ReDoc: http://localhost:9000/redoc
+1. 安装依赖：
+   ```bash
+   npm install
+   ```
+
+2. 启动开发环境：
+   ```bash
+   npm run dev
+   ```
+
+3. 构建项目：
+   ```bash
+   npm run build
+   ```
+
+4. 运行测试：
+   ```bash
+   npm run test
+   ```
+
+## 端口分配
+
+| 服务 | 端口 | 说明 |
+|------|------|------|
+| gateway-service | 3000 | API网关 |
+| auth-service | 3006 | 认证服务 |
+| chat-service | 3007 | 聊天服务 |
+| quant-service | 3008 | 量化分析服务 |
+| client-service | 3009 | 客户端服务 |
+| notify-service | 3010 | 通知服务 |
+| DeepSeek Mock | 3001 | 小策Mock服务 |
+| Tushare Mock | 3002 | 小策Mock服务 |
+
+## 开发约定
+
+- 使用TypeScript严格模式
+- 遵循ESLint代码规范
+- 单元测试覆盖率 ≥87.5%
+- 接口文档使用OpenAPI 3.0规范
+- 提交前运行 lint 和 test
 
 ## 许可证
 
-MIT License
+MIT

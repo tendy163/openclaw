@@ -1,0 +1,36 @@
+{
+  "name": "xg-ai-typescript-monorepo",
+  "version": "1.0.0",
+  "description": "XG-ai TypeScript Monorepo - 基于Hono的6微服务架构",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:*\"",
+    "dev:auth": "npm run dev --workspace=services/auth",
+    "dev:chat": "npm run dev --workspace=services/chat",
+    "dev:quant": "npm run dev --workspace=services/quant",
+    "dev:client": "npm run dev --workspace=services/client",
+    "dev:notify": "npm run dev --workspace=services/notify",
+    "dev:gateway": "npm run dev --workspace=services/gateway",
+    "build": "npm run build --workspaces",
+    "lint": "eslint . --ext .ts",
+    "test": "npm run test --workspaces",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.6",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
